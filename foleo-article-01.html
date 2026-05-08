@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to tell a good NSW Buyer's Agent from a well-marketed one — Foleo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:       #1A3446;
+    --teal:       #2ABFB0;
+    --teal-light: #E1F6F4;
+    --teal-mid:   #C0EDE9;
+    --cream:      #F7F4EF;
+    --sand:       #E8E0D0;
+    --text-dark:  #1A2B35;
+    --text-mid:   #4A6070;
+    --text-light: #7A92A0;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #ffffff;
+    color: var(--text-dark);
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .site-header {
+    background: var(--navy);
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: #ffffff;
+    letter-spacing: -0.3px;
+  }
+  .logo-tag {
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-left: 4px;
+    align-self: flex-end;
+    padding-bottom: 3px;
+  }
+
+  .article-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 60px 24px 100px;
+  }
+
+  .category {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    border-bottom: 1.5px solid var(--teal);
+    padding-bottom: 2px;
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 5vw, 46px);
+    line-height: 1.15;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+    margin-bottom: 24px;
+  }
+
+  .standfirst {
+    font-size: 19px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--text-mid);
+    margin-bottom: 36px;
+    border-left: 3px solid var(--teal);
+    padding-left: 20px;
+  }
+
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--text-light);
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--sand);
+    margin-bottom: 44px;
+  }
+
+  .article-body h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+    color: var(--navy);
+    margin-top: 44px;
+    margin-bottom: 14px;
+    line-height: 1.25;
+  }
+  .article-body p {
+    margin-bottom: 20px;
+    color: var(--text-dark);
+  }
+  .article-body strong {
+    font-weight: 500;
+    color: var(--navy);
+  }
+
+  .stat-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 36px 0;
+  }
+  .stat-card {
+    background: var(--teal-light);
+    border-radius: 10px;
+    padding: 22px 20px;
+  }
+  .stat-card .stat-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-card .stat-label {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.4;
+  }
+  .stat-card .stat-source {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 8px;
+  }
+
+  .pull-quote {
+    background: var(--cream);
+    border-left: 4px solid var(--teal);
+    border-radius: 0 8px 8px 0;
+    padding: 22px 26px;
+    margin: 36px 0;
+  }
+  .pull-quote p {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    line-height: 1.4;
+    color: var(--navy);
+    font-style: italic;
+    margin-bottom: 0;
+  }
+
+  .context-block {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 26px 30px;
+    margin: 36px 0;
+    border: 1px solid var(--sand);
+  }
+  .context-block .cb-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 10px;
+  }
+  .context-block p {
+    font-size: 15px;
+    color: var(--text-dark);
+    line-height: 1.65;
+    margin-bottom: 0;
+  }
+
+  .soft-close {
+    background: var(--navy);
+    border-radius: 12px;
+    padding: 36px;
+    margin-top: 56px;
+  }
+  .soft-close p {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: #ffffff;
+    line-height: 1.45;
+    margin-bottom: 16px;
+  }
+  .soft-close .sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 28px;
+  }
+  .cta-btn {
+    display: inline-block;
+    background: var(--teal);
+    color: #ffffff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 13px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+  }
+
+  .tag-row { margin-top: 48px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag { font-size: 12px; color: var(--text-mid); background: var(--cream); border-radius: 99px; padding: 4px 14px; }
+
+  @media (max-width: 600px) {
+    .stat-block { grid-template-columns: 1fr; }
+    .site-header { padding: 16px 20px; }
+    .soft-close { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="40" height="40" rx="8" fill="#1A3446"/>
+    <rect x="7" y="7" width="11" height="11" rx="3" fill="#2ABFB0"/>
+    <rect x="22" y="7" width="11" height="11" rx="3" fill="#2ABFB0"/>
+    <rect x="7" y="22" width="11" height="11" rx="3" fill="#2ABFB0"/>
+    <rect x="22" y="22" width="11" height="11" rx="3" fill="#E8D9BC"/>
+  </svg>
+  <span class="logo-text">Foleo</span>
+  <span class="logo-tag">Curated Property Expertise</span>
+</header>
+
+<main class="article-wrap">
+
+  <span class="category">Market Insight</span>
+
+  <h1>How to tell a good NSW Buyer's Agent from a well-marketed one</h1>
+
+  <p class="standfirst">The industry has grown dramatically. Professional standards haven't kept pace. For NSW investors, choosing the wrong agent has become a costly and common mistake.</p>
+
+  <div class="meta">
+    <span>Foleo Editorial</span>
+    <span>·</span>
+    <span>May 2026</span>
+    <span>·</span>
+    <span>2 min read</span>
+  </div>
+
+  <div class="article-body">
+
+    <p>Ten years ago, the Buyer's Agent was a niche service used by experienced investors and time-poor executives. Most NSW property buyers had never considered engaging one. That has changed significantly.</p>
+
+    <p>Industry estimates put Buyer's Agent involvement in Australian transactions at around 4 to 5 per cent in 2020, rising to an estimated 14 to 15 per cent by 2025. The demand drivers are legitimate. Sydney's market is more competitive and complex than ever, and professional representation makes clear sense for investors making large, consequential decisions.</p>
+
+    <p>The problem is what rapid growth has done to the market itself.</p>
+
+    <h2>A profession without a performance benchmark</h2>
+
+    <p>REBAA, the industry's peak body, was founded in 2000 and today counts just under 140 members nationally across a pool of active NSW operators that runs substantially larger. Membership is deliberately selective, requiring at least 12 months of operation and strict professional criteria. But REBAA accreditation covers only a fraction of practitioners. The broader market has expanded far faster than any accreditation body could meaningfully vet.</p>
+
+    <div class="stat-block">
+      <div class="stat-card">
+        <div class="stat-number">~140</div>
+        <div class="stat-label">REBAA members nationally, against a significantly larger pool of active NSW operators</div>
+        <div class="stat-source">REBAA / Business View Oceania, 2025</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">3×</div>
+        <div class="stat-label">Estimated growth in Buyer's Agent transaction involvement since 2020</div>
+        <div class="stat-source">Industry estimates, 2025</div>
+      </div>
+    </div>
+
+    <p>The profession remains dominated by sole operators and small firms. That's not inherently a problem. Some of NSW's most effective Buyer's Agents are sole practitioners. The problem is the absence of any standardised disclosure requirement or common performance benchmark. <strong>A firm with twelve completed purchases markets itself in exactly the same language as one with twelve hundred.</strong></p>
+
+    <h2>Marketing quality has become a proxy for professional quality</h2>
+
+    <p>Spend an hour reviewing NSW Buyer's Agent websites and the language becomes almost interchangeable: off-market access, deep local knowledge, negotiation expertise. None of these claims are verifiable. There is no requirement to disclose transaction volumes, average outcomes relative to asking price, or the geographic areas an agent genuinely covers.</p>
+
+    <p>Compare this to mortgage broking, where a Best Interests Duty, documented advice processes and ASIC oversight give consumers a real evaluation framework. No equivalent framework exists for Buyer's Agents. For an investor who doesn't yet know what questions to ask, the selection decision ends up being driven by who is easiest to find, not who is best suited to their goals.</p>
+
+    <div class="pull-quote">
+      <p>"There's so much information that people struggle to make sense of it. Our role is to interpret that information objectively and guide clients confidently."</p>
+    </div>
+    <p style="font-size: 13px; color: var(--text-light); margin-top: -10px; margin-bottom: 28px;">Melinda Jennison, President, REBAA</p>
+
+    <h2>The investors most affected are often the most serious ones</h2>
+
+    <p>The investors who most need a well-matched Buyer's Agent, those with significant capital, a clear strategy and ambitious portfolio goals, are paradoxically the least well-served by the current selection landscape. Finding an agent whose strategy focus, geographic coverage and track record align with a specific investment thesis is difficult when the market gives high-quality operators no reliable mechanism to differentiate themselves from less experienced competitors.</p>
+
+    <div class="context-block">
+      <div class="cb-label">The comparison that matters</div>
+      <p>In mortgage broking, lending and financial advice, an independent layer exists to help consumers make better decisions. In the NSW Buyer's Agent market, that layer doesn't yet exist. The cost of a mismatched engagement, in time, money and missed opportunity, falls entirely on the investor.</p>
+    </div>
+
+    <p>That's the gap Foleo is built to close.</p>
+
+  </div>
+
+  <div class="soft-close">
+    <p>Foleo is building the independent matching layer the NSW Buyer's Agent market has been missing.</p>
+    <p class="sub">A guided two-minute process that identifies your investment strategy, then connects you with the agents suited to it, not the ones with the biggest marketing budgets.</p>
+    <a class="cta-btn" href="#">Get your personalised shortlist</a>
+  </div>
+
+  <div class="tag-row">
+    <span class="tag">NSW Property</span>
+    <span class="tag">Buyer's Agents</span>
+    <span class="tag">Market Analysis</span>
+    <span class="tag">Investor Guidance</span>
+  </div>
+
+</main>
+</body>
+</html>

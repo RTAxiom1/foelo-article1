@@ -1,0 +1,167 @@
+
+<style>
+  .hub { padding: 1.5rem 0; font-family: var(--font-sans); }
+  .phase-label { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-tertiary); margin: 2rem 0 0.75rem; }
+  .phase-label:first-child { margin-top: 0; }
+  .article-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-bottom: 10px; display: grid; grid-template-columns: auto 1fr auto; gap: 0 14px; align-items: start; cursor: pointer; transition: border-color 0.15s; }
+  .article-card:hover { border-color: var(--color-border-secondary); }
+  .article-card.expanded { border-color: var(--color-border-secondary); }
+  .num { font-size: 12px; font-weight: 500; color: var(--color-text-tertiary); padding-top: 3px; min-width: 20px; }
+  .card-main { }
+  .card-title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 4px; line-height: 1.4; }
+  .card-meta { font-size: 13px; color: var(--color-text-secondary); margin: 0; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 99px; margin-right: 6px; }
+  .tag-seo { background: #E1F5EE; color: #0F6E56; }
+  .tag-trust { background: #E6F1FB; color: #185FA5; }
+  .tag-funnel { background: #EEEDFE; color: #534AB7; }
+  .tag-ba { background: #FAEEDA; color: #854F0B; }
+  .chevron { font-size: 16px; color: var(--color-text-tertiary); padding-top: 2px; transition: transform 0.2s; }
+  .chevron.open { transform: rotate(180deg); }
+  .detail { display: none; grid-column: 1 / -1; margin-top: 12px; padding-top: 12px; border-top: 0.5px solid var(--color-border-tertiary); }
+  .detail.show { display: block; }
+  .detail-row { display: grid; grid-template-columns: 120px 1fr; gap: 6px 16px; margin-bottom: 8px; font-size: 13px; }
+  .detail-label { color: var(--color-text-secondary); }
+  .detail-value { color: var(--color-text-primary); }
+  .gen-btn { margin-top: 10px; background: transparent; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 6px 14px; font-size: 13px; cursor: pointer; color: var(--color-text-primary); }
+  .gen-btn:hover { background: var(--color-background-secondary); }
+</style>
+
+<div class="hub">
+  <h2 class="sr-only">Foleo insight article editorial plan</h2>
+
+  <div class="phase-label">Month 1 — credibility foundation</div>
+
+  <div class="article-card" onclick="toggle(this)">
+    <span class="num">01</span>
+    <div class="card-main">
+      <p class="card-title">How the NSW Buyer's Agent market became impossible to navigate</p>
+      <p class="card-meta"><span class="tag tag-trust">Trust builder</span><span class="tag tag-seo">SEO: best buyer's agent NSW</span></p>
+      <div class="detail">
+        <div class="detail-row"><span class="detail-label">Angle</span><span class="detail-value">Data-driven market overview — how rapid fragmentation created a selection problem. No winners, no losers. Pure market analysis.</span></div>
+        <div class="detail-row"><span class="detail-label">Hook stat</span><span class="detail-value">REBAA membership growth vs. consumer complaint data from ACCC / state tenancy bodies. Number of active BA firms in NSW 2019 vs 2025.</span></div>
+        <div class="detail-row"><span class="detail-label">Foleo link</span><span class="detail-value">Soft close: "This is the gap Foleo was built to close." No hard CTA.</span></div>
+        <div class="detail-row"><span class="detail-label">Length</span><span class="detail-value">1,000–1,200 words. Long enough for authority, short enough to read.</span></div>
+        <button class="gen-btn" onclick="event.stopPropagation(); sendPrompt('Write article 01 for Foleo: How the NSW Buyer\'s Agent market became impossible to navigate. Data-driven, 1000–1200 words, trust-building tone, soft close to Foleo. Research-backed with real stats on REBAA growth, fragmentation, and consumer selection challenges.')">Write this article ↗</button>
+      </div>
+    </div>
+    <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+  </div>
+
+  <div class="article-card" onclick="toggle(this)">
+    <span class="num">02</span>
+    <div class="card-main">
+      <p class="card-title">5 signs you're ready to use a Buyer's Agent in NSW</p>
+      <p class="card-meta"><span class="tag tag-funnel">Funnel entry</span><span class="tag tag-seo">SEO: do I need a buyer's agent</span></p>
+      <div class="detail">
+        <div class="detail-row"><span class="detail-label">Angle</span><span class="detail-value">Decision-stage article for investors on the fence. Signs include: third+ purchase, limited time, unfamiliar market, missed opportunities.</span></div>
+        <div class="detail-row"><span class="detail-label">Hook stat</span><span class="detail-value">% of off-market transactions in Sydney vs regional NSW. Time cost of self-directed property search (CoreLogic data).</span></div>
+        <div class="detail-row"><span class="detail-label">Foleo link</span><span class="detail-value">Mid-article CTA: "Not sure which type of BA fits your goals? Take the 2-minute match."</span></div>
+        <div class="detail-row"><span class="detail-label">Length</span><span class="detail-value">800–1,000 words. List format for scannability.</span></div>
+        <button class="gen-btn" onclick="event.stopPropagation(); sendPrompt('Write article 02 for Foleo: 5 signs you\'re ready to use a Buyer\'s Agent in NSW. 800–1000 words, list format, decision-stage reader, mid-article CTA to Foleo matching funnel. Research-backed.')">Write this article ↗</button>
+      </div>
+    </div>
+    <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+  </div>
+
+  <div class="phase-label">Month 2 — strategy matching content</div>
+
+  <div class="article-card" onclick="toggle(this)">
+    <span class="num">03</span>
+    <div class="card-main">
+      <p class="card-title">Capital growth vs rental yield: which strategy actually fits your situation</p>
+      <p class="card-meta"><span class="tag tag-funnel">Funnel-aligned</span><span class="tag tag-seo">SEO: growth vs yield property strategy</span></p>
+      <div class="detail">
+        <div class="detail-row"><span class="detail-label">Angle</span><span class="detail-value">Investor archetype framing article. Mirrors the funnel's core decision point. Not prescriptive — helps readers self-identify their archetype.</span></div>
+        <div class="detail-row"><span class="detail-label">Hook stat</span><span class="detail-value">10-year TSR comparison: growth suburbs vs regional yield plays in NSW. ABS / CoreLogic rental data. Tax treatment differences for each approach.</span></div>
+        <div class="detail-row"><span class="detail-label">Foleo link</span><span class="detail-value">Conclusion: "Your archetype determines which Buyer's Agent type you need — the matching funnel handles that automatically."</span></div>
+        <div class="detail-row"><span class="detail-label">Length</span><span class="detail-value">1,000–1,200 words. Include a simple self-scoring table.</span></div>
+        <button class="gen-btn" onclick="event.stopPropagation(); sendPrompt('Write article 03 for Foleo: Capital growth vs rental yield — which strategy fits your situation. 1000–1200 words, investor archetype framing, include a simple self-scoring table, data-backed with CoreLogic / ABS stats, conclusion CTA to Foleo funnel.')">Write this article ↗</button>
+      </div>
+    </div>
+    <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+  </div>
+
+  <div class="article-card" onclick="toggle(this)">
+    <span class="num">04</span>
+    <div class="card-main">
+      <p class="card-title">What does a Buyer's Agent actually cost in NSW — and is it worth it?</p>
+      <p class="card-meta"><span class="tag tag-trust">Trust builder</span><span class="tag tag-seo">SEO: buyer's agent fee NSW</span></p>
+      <div class="detail">
+        <div class="detail-row"><span class="detail-label">Angle</span><span class="detail-value">Transparent breakdown of fee structures (fixed vs % of purchase price). Addresses the #1 objection before it becomes a barrier. No promotional framing.</span></div>
+        <div class="detail-row"><span class="detail-label">Hook stat</span><span class="detail-value">Median Sydney property price × typical BA fee rate = concrete dollar figure. Compare to average hours a self-directed buyer spends on search.</span></div>
+        <div class="detail-row"><span class="detail-label">Foleo link</span><span class="detail-value">Sidebar or conclusion: "Foleo-listed agents publish their fee structure upfront."</span></div>
+        <div class="detail-row"><span class="detail-label">Length</span><span class="detail-value">800–1,000 words. Include a simple fee comparison table.</span></div>
+        <button class="gen-btn" onclick="event.stopPropagation(); sendPrompt('Write article 04 for Foleo: What does a Buyer\'s Agent actually cost in NSW — and is it worth it? 800–1000 words, transparent fee breakdown, fixed vs percentage structures, include a fee comparison table, data-backed, addresses objections. 2026 guide framing.')">Write this article ↗</button>
+      </div>
+    </div>
+    <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+  </div>
+
+  <div class="phase-label">Month 3 — authority and competitive displacement</div>
+
+  <div class="article-card" onclick="toggle(this)">
+    <span class="num">05</span>
+    <div class="card-main">
+      <p class="card-title">How to actually evaluate a Buyer's Agent's track record (most investors don't)</p>
+      <p class="card-meta"><span class="tag tag-trust">Trust builder</span><span class="tag tag-seo">SEO: buyer's agent track record</span></p>
+      <div class="detail">
+        <div class="detail-row"><span class="detail-label">Angle</span><span class="detail-value">Investigative, practical guide. Exposes how most BA marketing is testimonial-led, not data-led. What to ask, what to demand, what red flags look like.</span></div>
+        <div class="detail-row"><span class="detail-label">Hook stat</span><span class="detail-value">% of NSW BAs with publicly verifiable transaction records. Contrast with how other professional services (financial advisers, brokers) are licensed to disclose performance.</span></div>
+        <div class="detail-row"><span class="detail-label">Foleo link</span><span class="detail-value">Conclusion: Foleo's eventual performance benchmarking vision, framed as 'what this market needs'.</span></div>
+        <div class="detail-row"><span class="detail-label">Length</span><span class="detail-value">1,000–1,200 words. Checklist format in the final section.</span></div>
+        <button class="gen-btn" onclick="event.stopPropagation(); sendPrompt('Write article 05 for Foleo: How to actually evaluate a Buyer\'s Agent\'s track record. 1000–1200 words, investigative tone, practical checklist at the end, exposes lack of standardised disclosure in the BA industry, data-backed, positions Foleo\'s future benchmarking vision as the solution.')">Write this article ↗</button>
+      </div>
+    </div>
+    <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+  </div>
+
+  <div class="article-card" onclick="toggle(this)">
+    <span class="num">06</span>
+    <div class="card-main">
+      <p class="card-title">Why off-market property access is more complex than Buyer's Agents admit</p>
+      <p class="card-meta"><span class="tag tag-trust">Thought leadership</span><span class="tag tag-ba">BA audience share</span></p>
+      <div class="detail">
+        <div class="detail-row"><span class="detail-label">Angle</span><span class="detail-value">Contrarian angle. Challenges the most common BA value proposition claim without attacking any individual. Builds credibility through nuance.</span></div>
+        <div class="detail-row"><span class="detail-label">Hook stat</span><span class="detail-value">What proportion of NSW residential transactions actually occur off-market? (CoreLogic / Domain data.) Who benefits from off-market — buyer or seller?</span></div>
+        <div class="detail-row"><span class="detail-label">Foleo link</span><span class="detail-value">No hard CTA. This is a pure credibility play — investors and BAs both share it because it's honest.</span></div>
+        <div class="detail-row"><span class="detail-label">Length</span><span class="detail-value">900–1,100 words. Opinion-led but data-anchored.</span></div>
+        <button class="gen-btn" onclick="event.stopPropagation(); sendPrompt('Write article 06 for Foleo: Why off-market property access is more complex than Buyer\'s Agents admit. 900–1100 words, contrarian thought leadership, opinion-led but data-anchored using CoreLogic / Domain data on off-market transaction rates in NSW, challenges BA marketing claims without attacking individuals, credibility-building for Foleo.')">Write this article ↗</button>
+      </div>
+    </div>
+    <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+  </div>
+
+  <div class="article-card" onclick="toggle(this)">
+    <span class="num">07</span>
+    <div class="card-main">
+      <p class="card-title">Beyond the directory: why matching beats searching when choosing a Buyer's Agent</p>
+      <p class="card-meta"><span class="tag tag-funnel">Competitive displacement</span><span class="tag tag-seo">SEO: REBAA directory alternative</span></p>
+      <div class="detail">
+        <div class="detail-row"><span class="detail-label">Angle</span><span class="detail-value">Structural argument against directories and unguided search. Uses analogies (Lendi vs comparison sites, Airbnb vs classified ads) without naming competitors directly.</span></div>
+        <div class="detail-row"><span class="detail-label">Hook stat</span><span class="detail-value">Conversion rates of directory-led vs matched referral services in adjacent industries (mortgage, legal, financial planning).</span></div>
+        <div class="detail-row"><span class="detail-label">Foleo link</span><span class="detail-value">Hard CTA at conclusion: "This is exactly how Foleo works."</span></div>
+        <div class="detail-row"><span class="detail-label">Length</span><span class="detail-value">900–1,000 words. Argument-driven structure.</span></div>
+        <button class="gen-btn" onclick="event.stopPropagation(); sendPrompt('Write article 07 for Foleo: Beyond the directory — why matching beats searching when choosing a Buyer\'s Agent. 900–1000 words, structural argument against directories, uses analogies from Lendi and adjacent industries, data on matched vs unguided referral conversion rates, concludes with hard CTA to Foleo matching funnel.')">Write this article ↗</button>
+      </div>
+    </div>
+    <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+  </div>
+
+</div>
+
+<script>
+function toggle(card) {
+  const detail = card.querySelector('.detail');
+  const chevron = card.querySelector('.chevron');
+  const isOpen = detail.classList.contains('show');
+  document.querySelectorAll('.detail').forEach(d => d.classList.remove('show'));
+  document.querySelectorAll('.chevron').forEach(c => c.classList.remove('open'));
+  if (!isOpen) {
+    detail.classList.add('show');
+    chevron.classList.add('open');
+    card.classList.add('expanded');
+  } else {
+    card.classList.remove('expanded');
+  }
+}
+</script>

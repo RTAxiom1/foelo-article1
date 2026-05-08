@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your investment strategy doesn't just determine what you buy. It determines who should help you buy it. — Foleo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:       #1A3446;
+    --teal:       #2ABFB0;
+    --teal-light: #E1F6F4;
+    --teal-mid:   #C0EDE9;
+    --cream:      #F7F4EF;
+    --sand:       #E8E0D0;
+    --warm:       #F5EFE6;
+    --text-dark:  #1A2B35;
+    --text-mid:   #4A6070;
+    --text-light: #7A92A0;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #ffffff;
+    color: var(--text-dark);
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .site-header {
+    background: var(--navy);
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: #ffffff;
+    letter-spacing: -0.3px;
+  }
+  .logo-tag {
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-left: 4px;
+    align-self: flex-end;
+    padding-bottom: 3px;
+  }
+
+  .article-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 60px 24px 100px;
+  }
+
+  .category {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    border-bottom: 1.5px solid var(--teal);
+    padding-bottom: 2px;
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 4.5vw, 42px);
+    line-height: 1.15;
+    color: var(--navy);
+    letter-spacing: -0.4px;
+    margin-bottom: 24px;
+  }
+
+  .standfirst {
+    font-size: 19px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--text-mid);
+    margin-bottom: 36px;
+    border-left: 3px solid var(--teal);
+    padding-left: 20px;
+  }
+
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--text-light);
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--sand);
+    margin-bottom: 44px;
+  }
+
+  .article-body h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+    color: var(--navy);
+    margin-top: 48px;
+    margin-bottom: 14px;
+    line-height: 1.25;
+  }
+  .article-body p {
+    margin-bottom: 20px;
+    color: var(--text-dark);
+  }
+  .article-body strong {
+    font-weight: 500;
+    color: var(--navy);
+  }
+
+  /* Pull quote */
+  .pull-quote {
+    border-left: 4px solid var(--teal);
+    padding: 4px 0 4px 24px;
+    margin: 36px 0;
+  }
+  .pull-quote p {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 21px;
+    line-height: 1.45;
+    color: var(--navy);
+    margin-bottom: 0 !important;
+  }
+
+  /* Strategy comparison cards */
+  .strategy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 40px 0;
+  }
+  .strategy-card {
+    border-radius: 12px;
+    padding: 24px 22px;
+    border: 1px solid var(--sand);
+  }
+  .strategy-card.growth { background: var(--navy); }
+  .strategy-card.yield  { background: var(--cream); }
+
+  .strategy-card .card-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .strategy-card.growth .card-label { color: var(--teal); }
+  .strategy-card.yield  .card-label { color: var(--text-light); }
+
+  .strategy-card .card-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .strategy-card.growth .card-title { color: #ffffff; }
+  .strategy-card.yield  .card-title { color: var(--navy); }
+
+  .strategy-card .stat-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .stat-item { display: flex; flex-direction: column; gap: 1px; }
+  .stat-item .stat-val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    line-height: 1;
+  }
+  .strategy-card.growth .stat-val { color: var(--teal); }
+  .strategy-card.yield  .stat-val { color: var(--navy); }
+
+  .stat-item .stat-desc { font-size: 12px; line-height: 1.4; }
+  .strategy-card.growth .stat-desc { color: rgba(255,255,255,0.6); }
+  .strategy-card.yield  .stat-desc { color: var(--text-light); }
+
+  .divider { border: none; border-top: 1px solid var(--sand); margin: 14px 0; }
+  .strategy-card.growth .divider { border-color: rgba(255,255,255,0.12); }
+
+  /* Nuance note */
+  .nuance-note {
+    background: var(--teal-light);
+    border: 1px solid var(--teal-mid);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: -8px 0 36px;
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+  .nuance-note strong {
+    color: var(--navy);
+    font-weight: 500;
+  }
+
+  /* ── Interactive quiz ── */
+  .quiz-section {
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 32px;
+    margin: 44px 0;
+  }
+  .quiz-section h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 21px;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .quiz-sub {
+    font-size: 14px;
+    color: var(--text-mid);
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+
+  .quiz-question {
+    border-bottom: 1px solid var(--sand);
+    padding: 14px 0;
+  }
+  .quiz-question:last-of-type {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .quiz-question p {
+    font-size: 14px;
+    color: var(--text-dark);
+    line-height: 1.45;
+    margin-bottom: 10px;
+  }
+  .quiz-options {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .quiz-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 16px;
+    border-radius: 6px;
+    border: 1.5px solid var(--sand);
+    background: #ffffff;
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    line-height: 1.3;
+  }
+  .quiz-btn:hover {
+    border-color: var(--teal);
+    color: var(--navy);
+  }
+  .quiz-btn.selected-growth {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #ffffff;
+  }
+  .quiz-btn.selected-yield {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #ffffff;
+  }
+
+  /* Result panel — hidden until answers trigger it */
+  .quiz-result {
+    margin-top: 24px;
+    border-radius: 10px;
+    overflow: hidden;
+    display: none;
+  }
+  .quiz-result.visible { display: block; }
+
+  .result-header {
+    padding: 18px 22px 14px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .result-header.growth-result { background: var(--navy); color: var(--teal); }
+  .result-header.yield-result  { background: var(--teal); color: #ffffff; }
+  .result-header.mixed-result  { background: var(--sand); color: var(--text-mid); }
+
+  .result-body {
+    padding: 16px 22px 20px;
+    border: 1px solid var(--sand);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    background: #ffffff;
+  }
+  .result-body .result-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 19px;
+    color: var(--navy);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .result-body .result-desc {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.6;
+    margin-bottom: 0;
+  }
+
+  .quiz-progress {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .progress-bar-wrap {
+    flex: 1;
+    height: 4px;
+    background: var(--sand);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--teal);
+    border-radius: 99px;
+    transition: width 0.3s ease;
+    width: 0%;
+  }
+  .progress-label {
+    font-size: 12px;
+    color: var(--text-light);
+    white-space: nowrap;
+  }
+
+  .quiz-reset {
+    display: none;
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--text-light);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    font-family: 'DM Sans', sans-serif;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .quiz-reset:hover { color: var(--text-mid); }
+
+  /* Archetype strip */
+  .archetype-strip {
+    background: var(--teal-light);
+    border: 1px solid var(--teal-mid);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin: 36px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .archetype-item .arch-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 5px;
+  }
+  .archetype-item .arch-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    color: var(--navy);
+    margin-bottom: 5px;
+  }
+  .archetype-item .arch-desc {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+
+  .soft-close {
+    background: var(--navy);
+    border-radius: 12px;
+    padding: 36px;
+    margin-top: 52px;
+  }
+  .soft-close p {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: #ffffff;
+    line-height: 1.45;
+    margin-bottom: 16px;
+  }
+  .soft-close .sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 28px;
+  }
+  .cta-btn {
+    display: inline-block;
+    background: var(--teal);
+    color: #ffffff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 13px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+  }
+
+  .tag-row { margin-top: 48px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag { font-size: 12px; color: var(--text-mid); background: var(--cream); border-radius: 99px; padding: 4px 14px; }
+
+  @media (max-width: 580px) {
+    .strategy-grid   { grid-template-columns: 1fr; }
+    .archetype-strip { grid-template-columns: 1fr; }
+    .site-header     { padding: 16px 20px; }
+    .quiz-section    { padding: 22px 18px; }
+    .soft-close      { padding: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="40" height="40" rx="8" fill="#1A3446"/>
+    <rect x="7" y="7" width="11" height="11" rx="3" fill="#2ABFB0"/>
+    <rect x="22" y="7" width="11" height="11" rx="3" fill="#2ABFB0"/>
+    <rect x="7" y="22" width="11" height="11" rx="3" fill="#2ABFB0"/>
+    <rect x="22" y="22" width="11" height="11" rx="3" fill="#E8D9BC"/>
+  </svg>
+  <span class="logo-text">Foleo</span>
+  <span class="logo-tag">Curated Property Expertise</span>
+</header>
+
+<main class="article-wrap">
+
+  <span class="category">Investment Strategy</span>
+
+  <h1>Your investment strategy doesn't just determine what you buy. It determines who should help you buy it.</h1>
+
+  <p class="standfirst">Most NSW investors know the difference between capital growth and rental yield in theory. Fewer have mapped either one against their actual financial position, timeline and portfolio stage.</p>
+
+  <div class="meta">
+    <span>Foleo Editorial</span>
+    <span>·</span>
+    <span>May 2026</span>
+    <span>·</span>
+    <span>2 min read</span>
+  </div>
+
+  <div class="article-body">
+
+    <p>The capital growth versus rental yield question is one of the most discussed topics in Australian property investment, and one of the least clearly resolved. Most investors have a preference. Fewer have stress-tested it against their actual cash flow, borrowing capacity and investment horizon. The data from NSW makes the tradeoffs concrete. The more useful task is mapping those tradeoffs to where you actually are right now.</p>
+
+    <h2>What the numbers show</h2>
+
+    <p>Sydney's long-term capital growth record is well-established. CoreLogic data puts Sydney's compound annual growth rate over the 17 years to 2025 at approximately 7.3 per cent, with the five-year gain to early 2026 sitting around 35 per cent from an already high base. Annual dwelling value growth as of early 2026 is tracking at 6.4 per cent.</p>
+
+    <p>The yield picture looks very different. Cotality data puts Sydney's gross rental yield at just 3.0 to 3.1 per cent, the lowest of any Australian capital city. At a median house price above $1.6 million, that yield rarely covers holding costs at current interest rates. Negative gearing is the norm, not the exception.</p>
+
+    <p>Regional NSW tells the other side of the story. Towns such as Dubbo and Tamworth are delivering gross yields near 5 per cent with vacancy rates below 1 per cent. Wagga Wagga units are returning around 5.6 per cent. The regional NSW median sits at approximately $802,000, less than half the Sydney median. The trade-off is historically lower long-term capital growth, though that gap has been narrowing, with regional NSW outpacing capital cities over both the past year and the past five years according to PropTrack data.</p>
+
+  </div>
+
+  <div class="strategy-grid">
+    <div class="strategy-card growth">
+      <div class="card-label">Capital growth</div>
+      <div class="card-title">Build equity over the long term</div>
+      <div class="stat-row">
+        <div class="stat-item">
+          <span class="stat-val">~6.4%</span>
+          <span class="stat-desc">Sydney annual dwelling value growth, early 2026 (Cotality)</span>
+        </div>
+        <hr class="divider">
+        <div class="stat-item">
+          <span class="stat-val">3.0–3.1%</span>
+          <span class="stat-desc">Gross rental yield — lowest of any capital city (Cotality, 2025)</span>
+        </div>
+        <hr class="divider">
+        <div class="stat-item">
+          <span class="stat-val">$1.6M+</span>
+          <span class="stat-desc">Sydney median house price — high entry, negative cash flow common</span>
+        </div>
+      </div>
+    </div>
+    <div class="strategy-card yield">
+      <div class="card-label">Rental yield</div>
+      <div class="card-title">Generate income from day one</div>
+      <div class="stat-row">
+        <div class="stat-item">
+          <span class="stat-val">4–5%+</span>
+          <span class="stat-desc">Gross yields in regional NSW centres — Dubbo, Tamworth, Wagga Wagga (CoreLogic, Oct 2025)</span>
+        </div>
+        <hr class="divider">
+        <div class="stat-item">
+          <span class="stat-val">~$802K</span>
+          <span class="stat-desc">Regional NSW median — lower entry, stronger cash flow potential</span>
+        </div>
+        <hr class="divider">
+        <div class="stat-item">
+          <span class="stat-val">&lt;1%</span>
+          <span class="stat-desc">Vacancy rates in many regional NSW centres — tight rental market</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nuance-note">
+    <strong>Worth noting:</strong> the binary framing is a useful starting point, not a complete picture. Some inner-city Sydney units are currently returning yields above 4 per cent. Markets like Newcastle and the Central Coast sit meaningfully across both categories. The right frame is your financial profile, not just the geography.
+  </div>
+
+  <div class="article-body">
+
+    <h2>The right answer depends on your situation, not the market</h2>
+
+    <div class="pull-quote">
+      <p>The strategy question is not "which one is better." It's "which one fits my position right now, and what does that mean for the type of Buyer's Agent I actually need."</p>
+    </div>
+
+    <p>Neither strategy is objectively superior. An investor in their early forties with strong earned income, a long time horizon and the capacity to hold through negative cash flow periods is in a fundamentally different position to an investor approaching retirement who needs their portfolio to be self-sustaining. Both investors exist in the NSW market. Both have legitimate strategies available to them. They should not be buying the same asset in the same location.</p>
+
+    <p>Where most investor self-assessments go wrong is anchoring to a strategy that worked for someone else rather than mapping their own financial profile to the actual tradeoffs of each approach. A growth-focused strategy in Sydney requires the capacity to hold a negatively geared asset for years. A yield-focused strategy in regional NSW requires comfort with slower-moving markets, lower liquidity and a different set of risks around tenant demand and local economic conditions. Neither risk profile is inherently better. Matching the right one to your situation is where the decision starts.</p>
+
+  </div>
+
+  <!-- Interactive quiz -->
+  <div class="quiz-section">
+    <h3>Which strategy fits you?</h3>
+    <p class="quiz-sub">Answer each question by selecting the option that better describes your situation. Your result updates as you go.</p>
+
+    <div id="quiz-questions">
+
+      <div class="quiz-question">
+        <p>My investment horizon is 10+ years and I'm not relying on this asset for income any time soon</p>
+        <div class="quiz-options">
+          <button class="quiz-btn" data-q="0" data-type="growth">That's me</button>
+          <button class="quiz-btn" data-q="0" data-type="yield">Not quite</button>
+        </div>
+      </div>
+
+      <div class="quiz-question">
+        <p>My earned income is strong enough to comfortably service negative cash flow</p>
+        <div class="quiz-options">
+          <button class="quiz-btn" data-q="1" data-type="growth">Yes, comfortably</button>
+          <button class="quiz-btn" data-q="1" data-type="yield">I'd rather it paid for itself</button>
+        </div>
+      </div>
+
+      <div class="quiz-question">
+        <p>I want the portfolio to generate income that contributes to living expenses within 5 years</p>
+        <div class="quiz-options">
+          <button class="quiz-btn" data-q="2" data-type="yield">That's the goal</button>
+          <button class="quiz-btn" data-q="2" data-type="growth">Not the priority right now</button>
+        </div>
+      </div>
+
+      <div class="quiz-question">
+        <p>I'm comfortable buying in markets I don't live in, relying on local data and specialist agents</p>
+        <div class="quiz-options">
+          <button class="quiz-btn" data-q="3" data-type="yield">Comfortable with that</button>
+          <button class="quiz-btn" data-q="3" data-type="growth">I'd prefer to stay closer to home</button>
+        </div>
+      </div>
+
+      <div class="quiz-question">
+        <p>Building equity to fund future purchases is my primary goal right now</p>
+        <div class="quiz-options">
+          <button class="quiz-btn" data-q="4" data-type="growth">Yes, equity first</button>
+          <button class="quiz-btn" data-q="4" data-type="yield">I need cash flow sooner</button>
+        </div>
+      </div>
+
+      <div class="quiz-question">
+        <p>I want to minimise the cash I need to inject each year to hold my investment property</p>
+        <div class="quiz-options">
+          <button class="quiz-btn" data-q="5" data-type="yield">That's important to me</button>
+          <button class="quiz-btn" data-q="5" data-type="growth">I can absorb holding costs</button>
+        </div>
+      </div>
+
+      <div class="quiz-question">
+        <p>I'm focused on Sydney or inner NSW markets specifically</p>
+        <div class="quiz-options">
+          <button class="quiz-btn" data-q="6" data-type="growth">Yes, Sydney is the plan</button>
+          <button class="quiz-btn" data-q="6" data-type="yield">Open to regional markets</button>
+        </div>
+      </div>
+
+      <div class="quiz-question">
+        <p>I'd rather a lower-priced asset that pays for itself than a higher-priced asset that doesn't</p>
+        <div class="quiz-options">
+          <button class="quiz-btn" data-q="7" data-type="yield">That describes me</button>
+          <button class="quiz-btn" data-q="7" data-type="growth">I'm focused on long-term upside</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="quiz-progress">
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+      <span class="progress-label" id="progress-label">0 of 8 answered</span>
+    </div>
+
+    <div class="quiz-result" id="quiz-result">
+      <div class="result-header" id="result-header"></div>
+      <div class="result-body">
+        <div class="result-title" id="result-title"></div>
+        <div class="result-desc" id="result-desc"></div>
+      </div>
+    </div>
+
+    <button class="quiz-reset" id="quiz-reset" onclick="resetQuiz()">Start again</button>
+  </div>
+
+  <div class="article-body">
+
+    <h2>Your strategy determines the agent you need</h2>
+
+    <p>This is the part most investors skip, and it's the most consequential. A Buyer's Agent who specialises in growth-focused Sydney acquisitions and one who operates across regional NSW yield markets are different professionals with different networks, data sources and assessment frameworks. Using a growth-focused Sydney agent to source a regional yield play, or vice versa, means getting advice that is structurally mismatched to your goals.</p>
+
+    <p>For investors still working through which strategy fits, or building a portfolio that spans both, a third profile applies: the advisory-focused Buyer's Agent who helps you think through the decision before committing to a market. And for investors making their first or second acquisition, there's a fourth consideration entirely. Getting that first asset right matters more than optimising for any single metric. An education-led Buyer's Agent who takes time to understand your full financial picture before recommending a market is worth more at that stage than one who is simply very good at executing in a particular location.</p>
+
+  </div>
+
+  <div class="archetype-strip">
+    <div class="archetype-item">
+      <div class="arch-label">Growth investor</div>
+      <div class="arch-title">Sydney metro and inner NSW focus</div>
+      <div class="arch-desc">Long horizon, strong earned income, building equity for future acquisitions. Comfortable with negative gearing.</div>
+    </div>
+    <div class="archetype-item">
+      <div class="arch-label">Yield investor</div>
+      <div class="arch-title">Regional NSW and cash flow focus</div>
+      <div class="arch-desc">Wants income contribution sooner, lower entry point, portfolio self-sufficiency within a defined timeframe.</div>
+    </div>
+    <div class="archetype-item">
+      <div class="arch-label">Balanced investor</div>
+      <div class="arch-title">Strategy still forming</div>
+      <div class="arch-desc">Needs guidance before committing to a market. Benefits from an advisory-style Buyer's Agent with a broad portfolio view.</div>
+    </div>
+    <div class="archetype-item">
+      <div class="arch-label">Early stage</div>
+      <div class="arch-title">First or second acquisition</div>
+      <div class="arch-desc">Getting the first asset right matters more than optimising for one metric. An education-led approach suits this stage.</div>
+    </div>
+  </div>
+
+  <div class="article-body">
+    <p>The data from NSW makes one thing clear: both strategies work. Sydney's long-term capital growth record is compelling, and regional NSW's yield story is increasingly hard to ignore as affordability constraints push more investors toward higher-income assets. The question is never which strategy is better in the abstract. It's which one fits your position, your timeline and your goals right now, and who is the right professional to help you execute it.</p>
+  </div>
+
+  <div class="soft-close">
+    <p>Your archetype determines which Buyer's Agent you actually need.</p>
+    <p class="sub">Foleo's two-minute matching process identifies whether you're a growth investor, a yield investor or somewhere in between, then connects you with the agents built for your strategy, not just the ones with the most visibility.</p>
+    <a class="cta-btn" href="#">Find your matched Buyer's Agents</a>
+  </div>
+
+  <div class="tag-row">
+    <span class="tag">Investment Strategy</span>
+    <span class="tag">Capital Growth</span>
+    <span class="tag">Rental Yield</span>
+    <span class="tag">NSW Property</span>
+    <span class="tag">Investor Guide</span>
+  </div>
+
+</main>
+
+<script>
+  const answers = {};
+  const total = 8;
+
+  const results = {
+    growth: {
+      headerClass: 'growth-result',
+      label: 'Your profile: Capital growth',
+      title: 'You\'re likely suited to a growth-focused Buyer\'s Agent',
+      desc: 'A specialist with a Sydney metro or high-demand inner NSW focus, strong negotiation credentials and a track record in competitive markets. Your priority is building equity over the long term and you have the capacity to hold through negative cash flow periods while you do it.'
+    },
+    yield: {
+      headerClass: 'yield-result',
+      label: 'Your profile: Rental yield',
+      title: 'You\'re likely suited to a yield-focused Buyer\'s Agent',
+      desc: 'A specialist with strong regional NSW networks, a cash flow lens and deep knowledge of markets where vacancy is tight and income returns are real. Your priority is a portfolio that is closer to self-sustaining from the start, with lower entry costs and income contribution within a defined timeframe.'
+    },
+    mixed: {
+      headerClass: 'mixed-result',
+      label: 'Your profile: Mixed or still forming',
+      title: 'You may benefit from an advisory-focused Buyer\'s Agent first',
+      desc: 'Your answers suggest your strategy is either balanced across both approaches or still being defined. An advisory-style Buyer\'s Agent who helps you clarify your position before committing to a market is likely the right starting point, particularly if this is your first or second acquisition.'
+    }
+  };
+
+  document.querySelectorAll('.quiz-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const q = this.dataset.q;
+      const type = this.dataset.type;
+
+      // Deselect sibling buttons
+      document.querySelectorAll(`.quiz-btn[data-q="${q}"]`).forEach(b => {
+        b.classList.remove('selected-growth', 'selected-yield');
+      });
+
+      // Select this one
+      this.classList.add(type === 'growth' ? 'selected-growth' : 'selected-yield');
+      answers[q] = type;
+
+      updateProgress();
+      updateResult();
+    });
+  });
+
+  function updateProgress() {
+    const answered = Object.keys(answers).length;
+    const pct = (answered / total) * 100;
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-label').textContent = answered + ' of ' + total + ' answered';
+    document.getElementById('quiz-reset').style.display = answered > 0 ? 'block' : 'none';
+  }
+
+  function updateResult() {
+    const answered = Object.keys(answers).length;
+    if (answered < 4) return; // Show result after 4 answers
+
+    const growthCount = Object.values(answers).filter(v => v === 'growth').length;
+    const yieldCount  = Object.values(answers).filter(v => v === 'yield').length;
+    const diff = Math.abs(growthCount - yieldCount);
+
+    let key;
+    if (diff <= 1) {
+      key = 'mixed';
+    } else {
+      key = growthCount > yieldCount ? 'growth' : 'yield';
+    }
+
+    const r = results[key];
+    const header = document.getElementById('result-header');
+    header.className = 'result-header ' + r.headerClass;
+    header.textContent = r.label;
+    document.getElementById('result-title').textContent = r.title;
+    document.getElementById('result-desc').textContent = r.desc;
+
+    const resultEl = document.getElementById('quiz-result');
+    resultEl.classList.add('visible');
+    // Smooth scroll into view if below fold
+    if (answered === 4) {
+      resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  function resetQuiz() {
+    Object.keys(answers).forEach(k => delete answers[k]);
+    document.querySelectorAll('.quiz-btn').forEach(b => {
+      b.classList.remove('selected-growth', 'selected-yield');
+    });
+    document.getElementById('quiz-result').classList.remove('visible');
+    document.getElementById('progress-fill').style.width = '0%';
+    document.getElementById('progress-label').textContent = '0 of 8 answered';
+    document.getElementById('quiz-reset').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
